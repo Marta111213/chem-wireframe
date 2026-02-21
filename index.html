@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Wireframe — Репетитор по химии (Full Interactive)</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+.header{
+background:#e0e0e0;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:3px solid black;
+}
+
+.logo{
+font-weight:bold;
+font-size:20px;
+}
+
+.nav button{
+margin:3px;
+padding:8px;
+cursor:pointer;
+}
+
+.container{
+padding:20px;
+}
+
+.section{
+background:white;
+border:2px dashed #999;
+padding:20px;
+margin-bottom:20px;
+}
+
+.button{
+padding:10px 15px;
+border:2px solid black;
+background:white;
+cursor:pointer;
+margin:5px;
+}
+
+.button:hover{
+background:#ddd;
+}
+
+.card{
+border:2px solid black;
+padding:15px;
+margin:10px;
+display:inline-block;
+width:230px;
+vertical-align:top;
+background:#fafafa;
+}
+
+.hidden{
+display:none;
+}
+
+input, select{
+display:block;
+margin:8px 0;
+padding:8px;
+width:250px;
+}
+
+.dashboard{
+display:flex;
+}
+
+.sidebar{
+width:220px;
+background:#eee;
+padding:15px;
+border-right:3px solid black;
+}
+
+.sidebar button{
+width:100%;
+margin-bottom:5px;
+}
+
+.dashboard-content{
+flex:1;
+padding:20px;
+}
+
+.footer{
+background:#e0e0e0;
+padding:20px;
+margin-top:40px;
+border-top:3px solid black;
+}
+
+.progress{
+border:1px solid black;
+width:200px;
+height:20px;
+}
+
+.progress-bar{
+background:black;
+height:100%;
+width:60%;
+color:white;
+text-align:center;
+font-size:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">CHEM TUTOR WIREFRAME</div>
+
+<div class="nav">
+
+<button onclick="showPage('home')">Главная</button>
+<button onclick="showPage('about')">О преподавателе</button>
+<button onclick="showPage('class9')">9 класс</button>
+<button onclick="showPage('class12')">12 класс</button>
+<button onclick="showPage('pricing')">Тарифы</button>
+<button onclick="showPage('reviews')">Отзывы</button>
+<button onclick="showPage('faq')">FAQ</button>
+<button onclick="showPage('contacts')">Контакты</button>
+
+</div>
+
+<div>
+
+<button class="button" onclick="showPage('register')">
+Записаться
+</button>
+
+<button class="button" onclick="login()">
+Войти
+</button>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<!-- HOME -->
+
+<div id="home" class="page">
+
+<div class="section">
+
+<h2>УТП</h2>
+
+<p>Подготовлю к экзамену по химии и повышу оценку на 1–3 балла</p>
+
+<p>500+ учеников | 5 лет опыта</p>
+
+<button class="button" onclick="showPage('register')">
+Начать обучение
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>Кому подходит</h2>
+
+<div class="card">
+9 класс<br>
+<button onclick="showPage('class9')">Подробнее</button>
+</div>
+
+<div class="card">
+12 класс<br>
+<button onclick="showPage('class12')">Подробнее</button>
+</div>
+
+<div class="card">
+Олимпиады<br>
+<button onclick="showPage('register')">Подробнее</button>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Как начать</h2>
+
+<p>1. Записаться</p>
+<p>2. Пройти диагностику</p>
+<p>3. Начать обучение</p>
+
+</div>
+
+<div class="section">
+
+<h2>Тарифы preview</h2>
+
+<button onclick="showPage('pricing')">
+Смотреть тарифы
+</button>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" class="page hidden">
+
+<div class="section">
+
+<h2>О преподавателе</h2>
+
+<p>Фото</p>
+<p>Образование</p>
+<p>Опыт</p>
+<p>Методика</p>
+
+<button onclick="showPage('register')">
+Записаться
+</button>
+
+</div>
+
+</div>
+
+<!-- CLASS 9 -->
+
+<div id="class9" class="page hidden">
+
+<div class="section">
+
+<h2>Подготовка 9 класс</h2>
+
+<p>Описание экзамена</p>
+
+<button onclick="startTest()">Пройти диагностику</button>
+
+<button onclick="showPage('register')">
+Записаться
+</button>
+
+</div>
+
+</div>
+
+<!-- CLASS 12 -->
+
+<div id="class12" class="page hidden">
+
+<div class="section">
+
+<h2>Подготовка 12 класс</h2>
+
+<p>Описание подготовки</p>
+
+<button onclick="startTest()">Пройти диагностику</button>
+
+<button onclick="showPage('register')">
+Записаться
+</button>
+
+</div>
+
+</div>
+
+<!-- PRICING -->
+
+<div id="pricing" class="page hidden">
+
+<div class="section">
+
+<h2>Тарифы</h2>
+
+<div class="card">
+
+Индивидуальный<br>
+Цена<br>
+
+<button onclick="buy()">Купить</button>
+
+</div>
+
+<div class="card">
+
+Групповой<br>
+Цена<br>
+
+<button onclick="buy()">Купить</button>
+
+</div>
+
+<div class="card">
+
+Подписка<br>
+Цена<br>
+
+<button onclick="buy()">Купить</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- REVIEWS -->
+
+<div id="reviews" class="page hidden">
+
+<div class="section">
+
+<h2>Отзывы</h2>
+
+<div class="card">Отзыв 1</div>
+<div class="card">Отзыв 2</div>
+
+</div>
+
+</div>
+
+<!-- FAQ -->
+
+<div id="faq" class="page hidden">
+
+<div class="section">
+
+<h2>FAQ</h2>
+
+<button onclick="toggle('faq1')">
+Сколько длится урок?
+</button>
+
+<div id="faq1" class="hidden">
+60 минут
+</div>
+
+<button onclick="toggle('faq2')">
+Где проходят занятия?
+</button>
+
+<div id="faq2" class="hidden">
+Online
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTACTS -->
+
+<div id="contacts" class="page hidden">
+
+<div class="section">
+
+<h2>Контакты</h2>
+
+<button onclick="alert('WhatsApp')">
+WhatsApp
+</button>
+
+<button onclick="alert('Telegram')">
+Telegram
+</button>
+
+<button onclick="alert('Instagram')">
+Instagram
+</button>
+
+</div>
+
+</div>
+
+<!-- REGISTER -->
+
+<div id="register" class="page hidden">
+
+<div class="section">
+
+<h2>Запись</h2>
+
+<input placeholder="Имя">
+<input placeholder="Email">
+
+<select>
+<option>9 класс</option>
+<option>12 класс</option>
+</select>
+
+<button onclick="register()">Зарегистрироваться</button>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="page hidden">
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<button onclick="showDashboard('dashboardHome')">
+Главная
+</button>
+
+<button onclick="showDashboard('materials')">
+Материалы
+</button>
+
+<button onclick="showDashboard('tests')">
+Тесты
+</button>
+
+<button onclick="showDashboard('homework')">
+ДЗ
+</button>
+
+<button onclick="showDashboard('calendar')">
+Календарь
+</button>
+
+<button onclick="showDashboard('contactDash')">
+Связь
+</button>
+
+<button onclick="showDashboard('payment')">
+Оплата
+</button>
+
+<button onclick="logout()">
+Выйти
+</button>
+
+</div>
+
+<div class="dashboard-content">
+
+<div id="dashboardHome">
+
+<h3>Главная кабинета</h3>
+
+<p>Прогресс:</p>
+
+<div class="progress">
+<div class="progress-bar">60%</div>
+</div>
+
+<p>Ближайший урок: завтра</p>
+
+</div>
+
+<div id="materials" class="hidden">
+
+<h3>Материалы</h3>
+
+<div class="card">
+Тема 1<br>
+<button onclick="openMaterial()">Открыть</button>
+</div>
+
+<div class="card">
+PDF<br>
+<button onclick="openMaterial()">Открыть</button>
+</div>
+
+</div>
+
+<div id="tests" class="hidden">
+
+<h3>Тесты</h3>
+
+<button onclick="startTest()">
+Начать тест
+</button>
+
+</div>
+
+<div id="homework" class="hidden">
+
+<h3>Домашнее задание</h3>
+
+<button onclick="alert('ДЗ открыто')">
+Открыть ДЗ
+</button>
+
+</div>
+
+<div id="calendar" class="hidden">
+
+<h3>Календарь</h3>
+
+<button onclick="alert('Урок записан')">
+Записаться на урок
+</button>
+
+</div>
+
+<div id="contactDash" class="hidden">
+
+<h3>Связь</h3>
+
+<button onclick="alert('WhatsApp')">WhatsApp</button>
+<button onclick="alert('Telegram')">Telegram</button>
+
+</div>
+
+<div id="payment" class="hidden">
+
+<h3>Оплата</h3>
+
+<button onclick="buy()">Продлить</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Footer<br>
+Политика конфиденциальности<br>
+
+</div>
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.add('hidden'));
+
+document.getElementById(id)
+.classList.remove('hidden');
+
+}
+
+function showDashboard(id){
+
+document.querySelectorAll(
+'.dashboard-content > div'
+).forEach(d=>d.classList.add('hidden'));
+
+document.getElementById(id)
+.classList.remove('hidden');
+
+}
+
+function toggle(id){
+
+var el=document.getElementById(id);
+
+if(el.classList.contains('hidden'))
+el.classList.remove('hidden');
+else
+el.classList.add('hidden');
+
+}
+
+function register(){
+
+alert("Регистрация успешна");
+
+showPage("dashboard");
+
+}
+
+function login(){
+
+showPage("dashboard");
+
+}
+
+function logout(){
+
+showPage("home");
+
+}
+
+function buy(){
+
+alert("Покупка wireframe");
+
+}
+
+function startTest(){
+
+alert("Тест начался");
+
+}
+
+function openMaterial(){
+
+alert("Материал открыт");
+
+}
+
+</script>
+
+</body>
+</html>
